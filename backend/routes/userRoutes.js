@@ -1,0 +1,20 @@
+import express from 'express';
+import {
+  getUserProfile,
+  updateUserProfile,
+  getStudents,
+  deleteStudent,
+  updateStudent
+} from '../controllers/userController.js';
+import { protect, admin } from '../middleware/authMiddleware.js';
+
+const router = express.Router();
+
+// Student routes
+router.route('/profile').get(protect, getUserProfile).put(protect, updateUserProfile);
+
+// Admin routes
+router.route('/').get(protect, admin, getStudents);
+router.route('/:id').delete(protect, admin, deleteStudent).put(protect, admin, updateStudent);
+
+export default router;
